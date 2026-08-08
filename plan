@@ -1,0 +1,16 @@
+vision_ai/
+│
+├── app.py              # Main program
+├── camera.py           # Camera handling
+├── ai.py               # Vision LLM
+├── database.py         # MariaDB (later)
+├── config.py           # URLs & settings
+├── prompts.py          # AI prompts
+├── utils.py
+│
+├── frames/
+│     latest.jpg
+│
+├── logs/
+│
+└── requirements.txt
