@@ -1,5 +1,6 @@
 import ollama
-
+import json
+import re
 
 class Vision:
 
@@ -13,24 +14,71 @@ class Vision:
     def describe(self, image_path):
 
         prompt = """
-    You are an AI security assistant.
+You are an intelligent AI home assistant.
 
-    Describe the current scene briefly.
+Analyze ONE image and return ONLY valid JSON.
 
-    Mention:
-    - People
-    - Animals
-    - Vehicles
-    - Open or closed doors
-    - Important objects
+Schema:
 
-    Ignore:
-    - Wall colors
-    - Camera quality
-    - Small lighting changes
+{
+  "scene": {
+    "people": {
+      "count": 0,
+      "details": []
+    },
 
-    Maximum 50 words.
-    """
+    "animals": {
+      "count": 0,
+      "details": []
+    },
+
+    "objects": [],
+
+    "doors": "open|closed|unknown",
+
+    "lights": "on|off|unknown",
+
+    "activities": []
+  }
+}
+
+Rules:
+
+For each person include if visible:
+
+{
+    "id":1,
+    "gender":"male/female/unknown",
+    "age_group":"child/adult/elderly/unknown",
+    "clothes":"brief description",
+    "activity":"standing/sitting/walking/etc",
+    "emotion":"happy/calm/angry/focused/unknown"
+}
+
+For each animal include:
+
+{
+    "type":"cat/dog/bird/etc",
+    "color":"",
+    "size":"small/medium/large",
+    "activity":"",
+    "emotion":""
+}
+
+Objects should contain only important objects.
+
+Ignore walls.
+
+Ignore floor.
+
+Ignore ceiling.
+
+Return ONLY JSON.
+
+No markdown.
+
+No explanation.
+"""
 
         try:
 
@@ -58,6 +106,128 @@ class Vision:
 
             return None
 
+    def extract(self, image_path):
+
+        prompt = """
+    Return ONLY valid JSON.
+
+    Schema:
+
+    {
+        "people": number,
+        "animals": [],
+        "objects": [],
+        "activities": [],
+        "doors": "",
+        "lights": ""
+    }
+
+    Do not explain anything.
+    """
+
+        try:
+
+            response = ollama.chat(
+
+                model=self.model,
+
+                messages=[
+
+                    {
+
+                        "role":"user",
+
+                        "content":prompt,
+
+                        "images":[image_path]
+
+                    }
+
+                ]
+
+            )
+
+            raw = response["message"]["content"]
+
+            cleaned = self.clean_json(raw)
+
+            return json.loads(cleaned)
+
+        except Exception as e:
+
+            print("[VISION]", e)
+
+            return None
+    # def extract(self, image_path):
+
+    #     prompt = """
+    # Return ONLY valid JSON.
+
+    # Schema:
+
+    # {
+    #     "people": number,
+    #     "animals": [],
+    #     "objects": [],
+    #     "activities": [],
+    #     "doors": "",
+    #     "lights": ""
+    # }
+
+    # Rules:
+
+    # - Return ONLY JSON.
+    # - No explanation.
+    # - No markdown.
+    # - Count only visible people.
+    # - Objects should be simple words.
+    # """
+
+    #     try:
+
+    #         response = ollama.chat(
+
+    #             model=self.model,
+
+    #             messages=[
+
+    #                 {
+    #                     "role": "user",
+    #                     "content": prompt,
+    #                     "images": [image_path]
+    #                 }
+
+    #             ]
+
+    #         )
+
+    #         content = response["message"]["content"]
+
+    #         print("\n========== RAW RESPONSE ==========\n")
+    #         print(content)
+    #         print("\n==================================\n")
+
+    #         return content
+
+    #     except Exception as e:
+
+    #         print("[VISION]", e)
+
+    #         return None
+
+    def clean_json(self, text):
+
+        text = text.strip()
+
+        text = re.sub(r"^```json\s*", "", text)
+
+        text = re.sub(r"^```", "", text)
+
+        text = re.sub(r"```$", "", text)
+
+        return text.strip()
+
+        
 #     def describe(self, image_path):
 
 #         try:

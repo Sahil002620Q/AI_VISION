@@ -1,0 +1,132 @@
+PS C:\Users\sahil\CODES\AI_Vision> python -u "c:\Users\sahil\CODES\AI_Vision\app.py"
+[VISION] Using model : qwen2.5vl:3b
+[CAMERA] Connecting...
+[CAMERA] Connected
+[CAMERA] Service Started
+[ENGINE] Started
+[CAMERA] Saved -> frames/latest.jpg
+
+[ENGINE] Calling Vision
+[http @ 000001b4e7ce2d00] Stream ends prematurely at 59964464, should be 18446744073709551615
+[CAMERA] Failed to read frame
+[CAMERA] Reconnecting...
+[CAMERA] Disconnected
+[CAMERA] Connecting...
+[CAMERA] Failed
+[CAMERA] Reconnecting...
+[CAMERA] Disconnected
+[CAMERA] Connecting...
+[tcp @ 000001b4e7ce3740] Connection to tcp://192.168.1.65:8080 failed: Error number -138 occurred
+[CAMERA] Failed
+[CAMERA] Reconnecting...
+[CAMERA] Disconnected
+[CAMERA] Connecting...
+[CAMERA] Connected
+[mjpeg @ 000001b4cc93ea40] overread 8
+[ENGINE] Vision Returned
+{'people': 0, 'animals': [], 'objects': [{'name': 'ceiling fan', 'position': 'top left'}, {'name': 'clock', 'position': 'right side of door'}], 'activities': [], 'doors': 'closed', 'lights': ''}
+
+========== AI JSON ==========
+{'people': 0, 'animals': [], 'objects': [{'name': 'ceiling fan', 'position': 'top left'}, {'name': 'clock', 'position': 'right side of door'}], 'activities': [], 'doors': 'closed', 'lights': ''}
+=============================
+Events: [{'time': '2026-08-08 18:29:30', 'type': 'SYSTEM_STARTED', 'details': {}}]
+[ENGINE] Publishing Event
+[BUS] Publishing: EVENT
+[BUS] Calling: on_event
+[MEMORY] Event Saved
+[BUS] Done
+[ENGINE] Published
+{'time': '2026-08-08 18:29:30', 'type': 'SYSTEM_STARTED', 'details': {}}
+[CAMERA] Saved -> frames/latest.jpg
+
+[ENGINE] Calling Vision
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[ENGINE] Vision Returned
+{'people': 1, 'animals': [], 'objects': [{'name': 'pizza', 'location': 'on the table'}], 'activities': [], 'doors': '', 'lights': ''}
+
+========== AI JSON ==========
+{'people': 1, 'animals': [], 'objects': [{'name': 'pizza', 'location': 'on the table'}], 'activities': [], 'doors': '', 'lights': ''}
+=============================
+Events: [{'time': '2026-08-08 18:31:47', 'type': 'PERSON_ENTERED', 'details': {'previous': 0, 'current': 1}}, {'time': '2026-08-08 18:31:47', 'type': 'DOOR_CHANGED', 'details': {'previous': 'closed', 'current': ''}}]
+[ENGINE] Publishing Event
+[BUS] Publishing: EVENT
+[BUS] Calling: on_event
+[MEMORY] Event Saved
+[BUS] Done
+[ENGINE] Published
+{'time': '2026-08-08 18:31:47', 'type': 'PERSON_ENTERED', 'details': {'previous': 0, 'current': 1}}
+[ENGINE] Publishing Event
+[BUS] Publishing: EVENT
+[BUS] Calling: on_event
+[MEMORY] Event Saved
+[BUS] Done
+[ENGINE] Published
+{'time': '2026-08-08 18:31:47', 'type': 'DOOR_CHANGED', 'details': {'previous': 'closed', 'current': ''}}
+[CAMERA] Saved -> frames/latest.jpg
+
+[ENGINE] Calling Vision
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[ENGINE] Vision Returned
+{'people': 0, 'animals': [], 'objects': [{'name': 'bed', 'position': [1, 796, 1423, 1428]}], 'activities': [], 'doors': '', 'lights': ''}
+
+========== AI JSON ==========
+{'people': 0, 'animals': [], 'objects': [{'name': 'bed', 'position': [1, 796, 1423, 1428]}], 'activities': [], 'doors': '', 'lights': ''}
+=============================
+Events: [{'time': '2026-08-08 18:34:18', 'type': 'PERSON_LEFT', 'details': {'previous': 1, 'current': 0}}]
+[ENGINE] Publishing Event
+[BUS] Publishing: EVENT
+[BUS] Calling: on_event
+[MEMORY] Event Saved
+[BUS] Done
+[ENGINE] Published
+{'time': '2026-08-08 18:34:18', 'type': 'PERSON_LEFT', 'details': {'previous': 1, 'current': 0}}
+[CAMERA] Saved -> frames/latest.jpg
+
+[ENGINE] Calling Vision
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[ENGINE] Vision Returned
+{'people': 0, 'animals': [], 'objects': [{'name': 'curtains', 'description': 'purple curtains with floral patterns'}, {'name': 'chair', 'description': 'wooden chair with a cushioned seat and backrest'}, {'name': 'couch', 'description': 'furniture covered in patterned fabric'}], 'activities': [], 'doors': '', 'lights': ''}
+
+========== AI JSON ==========
+{'people': 0, 'animals': [], 'objects': [{'name': 'curtains', 'description': 'purple curtains with floral patterns'}, {'name': 'chair', 'description': 'wooden chair with a cushioned seat and backrest'}, {'name': 'couch', 'description': 'furniture covered in patterned fabric'}], 'activities': [], 'doors': '', 'lights': ''}
+=============================
+Events: []
+[CAMERA] Saved -> frames/latest.jpg
+
+[ENGINE] Calling Vision
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[ENGINE] Vision Returned
+{'people': 0, 'animals': [], 'objects': [{'name': 'curtains', 'description': 'purple curtains with a floral pattern'}, {'name': 'chair', 'description': 'wooden chair with a cushioned seat and backrest'}], 'activities': [], 'doors': '', 'lights': ''}
+
+========== AI JSON ==========
+{'people': 0, 'animals': [], 'objects': [{'name': 'curtains', 'description': 'purple curtains with a floral pattern'}, {'name': 'chair', 'description': 'wooden chair with a cushioned seat and backrest'}], 'activities': [], 'doors': '', 'lights': ''}
+=============================
+Events: []
+[CAMERA] Saved -> frames/latest.jpg
+
+[ENGINE] Calling Vision
+[mjpeg @ 000001b4cc93ea40] overread 5
+[mjpeg @ 000001b4cc93ea40] overread 8
+[mjpeg @ 000001b4cc93ea40] overread 8
+[ENGINE] Vision Returned
+{'people': 0, 'animals': [], 'objects': [{'name': 'couch', 'color': 'red and gold'}, {'name': 'chair', 'color': 'black with gold accents'}], 'activities': [], 'doors': '', 'lights': ''}
+
+========== AI JSON ==========
+{'people': 0, 'animals': [], 'objects': [{'name': 'couch', 'color': 'red and gold'}, {'name': 'chair', 'color': 'black with gold accents'}], 'activities': [], 'doors': '', 'lights': ''}
+=============================
+Events: []
+[CAMERA] Saved -> frames/latest.jpg
+
+[ENGINE] Calling Vision
+[mjpeg @ 000001b4cc93ea40] overread 6

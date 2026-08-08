@@ -165,6 +165,19 @@ class Camera:
 
         return self.latest_frame
 
+    def get_jpeg(self):
+
+        frame = self.get_latest_frame()
+
+        if frame is None:
+            return None
+
+        success, buffer = cv2.imencode(".jpg", frame)
+
+        if not success:
+            return None
+
+        return buffer.tobytes()
 
 
 

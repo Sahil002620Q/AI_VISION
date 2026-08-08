@@ -1,0 +1,45 @@
+body{
+
+    background:#111;
+
+    color:white;
+
+    font-family:Arial;
+
+    margin:40px;
+
+}
+
+h1{
+
+    color:#00ff99;
+
+}
+
+.card{
+
+    background:#222;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    border-radius:10px;
+
+    width:700px;
+
+    box-shadow:0 0 10px rgba(0,255,150,.2);
+
+}
+
+pre{
+
+    background:#111;
+
+    padding:10px;
+
+    border-radius:5px;
+
+    overflow:auto;
+
+}
