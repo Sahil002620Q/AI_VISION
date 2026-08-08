@@ -2,14 +2,35 @@ class Observer:
 
     def __init__(self):
 
-        self.previous = ""
+        self.last_description = ""
 
-    def changed(self, current):
+    def process(self, description):
 
-        if current != self.previous:
+        if description is None:
 
-            self.previous = current
+            return False
 
-            return True
+        if description == self.last_description:
 
-        return False
+            return False
+
+        self.last_description = description
+
+        return True
+
+
+# class Observer:
+
+#     def __init__(self):
+
+#         self.previous = ""
+
+#     def changed(self, current):
+
+#         if current != self.previous:
+
+#             self.previous = current
+
+#             return True
+
+#         return False
